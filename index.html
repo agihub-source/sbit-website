@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斯比特技术 - 新能源磁性元件领军企业</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        /* 动画 */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+        }
+        
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 150px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #00d4ff, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.3em;
+            color: #888;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .stock-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #4ecdc4 100%);
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            animation: pulse 2s infinite;
+        }
+        
+        /* 数据展示 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            color: #888;
+            font-size: 1em;
+        }
+        
+        /* 产品展示 */
+        .products {
+            padding: 80px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #00d4ff, #4ecdc4);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #00d4ff, #4ecdc4);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            animation: glow 2s infinite;
+        }
+        .product-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .product-title {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .product-desc {
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .product-features {
+            list-style: none;
+        }
+        .product-features li {
+            padding: 8px 0;
+            color: #4ecdc4;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* 应用领域 */
+        .applications {
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .app-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .app-card:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: scale(1.05);
+        }
+        .app-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .app-title {
+            font-size: 1.2em;
+            color: #fff;
+        }
+        
+        /* 关于我们 */
+        .about {
+            padding: 80px 20px;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+        .about-text p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .about-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #888;
+        }
+        .info-value {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        /* 联系 */
+        .contact {
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        .contact-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .contact-title {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+        .contact-value {
+            color: #fff;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        footer p {
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .about-content { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">⚡ SBIT 斯比特</div>
+            <div class="nav-links">
+                <a href="#products">产品</a>
+                <a href="#applications">应用</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <h1><span>斯比特技术</span></h1>
+        <h2 style="font-size: 1.5em; margin-bottom: 30px; color: #4ecdc4;">新能源磁性元件领军企业</h2>
+        <p>专注于工业级、车规级磁性元件和新能源汽车充电桩电源模块研发、生产与销售</p>
+        <div class="stock-badge">新三板上市 · 股票代码: 874699</div>
+    </section>
+    
+    <!-- 数据 -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number">2004</div>
+            <div class="stat-label">成立年份</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">1066+</div>
+            <div class="stat-label">员工总数</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">6951万</div>
+            <div class="stat-label">注册资本</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">年行业经验</div>
+        </div>
+    </section>
+    
+    <!-- 产品 -->
+    <section class="products" id="products">
+        <h2 class="section-title">核心产品</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-icon">🔋</div>
+                <h3 class="product-title">磁性元件</h3>
+                <p class="product-desc">工业级、车规级磁性元件解决方案</p>
+                <ul class="product-features">
+                    <li>✓ 高频变压器</li>
+                    <li>✓ 电感器</li>
+                    <li>✓ 共模电感</li>
+                    <li>✓ 差模电感</li>
+                </ul>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">⚡</div>
+                <h3 class="product-title">充电桩电源模块</h3>
+                <p class="product-desc">新能源汽车充电桩核心电源模块</p>
+                <ul class="product-features">
+                    <li>✓ 高效率转换</li>
+                    <li>✓ 智能保护</li>
+                    <li>✓ 宽电压输入</li>
+                    <li>✓ 模块化设计</li>
+                </ul>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🌞</div>
+                <h3 class="product-title">光伏储能</h3>
+                <p class="product-desc">光伏储能系统核心组件</p>
+                <ul class="product-features">
+                    <li>✓ 逆变器磁性元件</li>
+                    <li>✓ 储能变压器</li>
+                    <li>✓ 滤波电感</li>
+                    <li>✓ 隔离变压器</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 应用领域 -->
+    <section class="applications" id="applications">
+        <h2 class="section-title">应用领域</h2>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="app-icon">🚗</div>
+                <div class="app-title">新能源汽车</div>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🔌</div>
+                <div class="app-title">充电桩</div>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">☀️</div>
+                <div class="app-title">光伏储能</div>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">📡</div>
+                <div class="app-title">数据通信</div>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🏭</div>
+                <div class="app-title">工业自动化</div>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">💡</div>
+                <div class="app-title">智能电网</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 关于 -->
+    <section class="about" id="about">
+        <h2 class="section-title">关于斯比特</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>企业简介</h3>
+                <p>深圳市斯比特技术股份有限公司成立于2004年，是一家专注于工业级、车规级磁性元件和新能源汽车充电桩电源模块研发、生产与销售的高新技术企业。</p>
+                <p>公司产品广泛应用于新能源汽车、充电桩、光伏储能、数据通信等战略新兴产业，致力于成为全球新能源磁性元件领军企业。</p>
+                <p>公司秉承"客户至上、追求卓越"的宗旨，以优越的品质、全面周到的服务、良好的信誉与客户真诚合作、共同发展。</p>
+            </div>
+            <div class="about-info">
+                <div class="info-item">
+                    <span class="info-label">公司全称</span>
+                    <span class="info-value">深圳市斯比特技术股份有限公司</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">股票代码</span>
+                    <span class="info-value">874699.NQ（新三板）</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">市场分层</span>
+                    <span class="info-value">创新层</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">成立日期</span>
+                    <span class="info-value">2004年2月13日</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">法人代表</span>
+                    <span class="info-value">夏代力</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">推荐券商</span>
+                    <span class="info-value">国金证券</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <div class="contact-title">公司地址</div>
+                <div class="contact-value">广东省深圳市宝安区福海街道塘尾社区凤塘大道富源工业区</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <div class="contact-title">联系电话</div>
+                <div class="contact-value">0755-33677958</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <div class="contact-title">公司邮箱</div>
+                <div class="contact-value">sptdmb@sz-spt.com</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🌐</div>
+                <div class="contact-title">官方网站</div>
+                <div class="contact-value">www.sz-spt.com</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 深圳市斯比特技术股份有限公司 版权所有</p>
+        <p>新三板上市 | 股票代码: 874699 | 创新层</p>
+        <p style="color: #00d4ff; margin-top: 20px;">⚡ 新能源磁性元件领军企业</p>
+    </footer>
+</body>
+</html>
